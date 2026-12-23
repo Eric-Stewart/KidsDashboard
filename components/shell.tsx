@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import {
   BookOpen,
   LayoutDashboard,
+  Moon,
   CalendarDays,
   ChartNoAxesCombined,
   Settings2,
@@ -23,6 +24,7 @@ export function Shell({
   const pathname = usePathname();
   const nav = [
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/tonight", label: "Tonight", icon: Moon },
     { href: "/calendar", label: "Calendar", icon: CalendarDays },
     { href: "/grades", label: "Grades", icon: ChartNoAxesCombined },
     { href: "/settings", label: "Settings", icon: Settings2 },
