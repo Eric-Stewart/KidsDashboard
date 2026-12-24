@@ -1985,4 +1985,494 @@ body { font-family: "Segoe UI", Arial, sans-serif; }
   .page-heading h1 { font-size: clamp(1.9rem, 7vw, 2.5rem); }
   .summary-grid { gap: 18px; }
   .summary-top { padding-top: 22px; padding-bottom: 20px; }
+  .sidebar nav {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .nav-item {
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 2px;
+    font-size: 0.6875rem;
+    line-height: 1.15;
+    min-width: 0;
+    text-align: center;
+  }
+  .nav-item span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
 }
+@media (max-width: 370px) {
+  .nav-item {
+    font-size: 0.625rem;
+    gap: 2px;
+    padding: 7px 1px;
+  }
+}
+
+/* Tonight view & print-friendly checklist */
+.tonight-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.tonight-actions button {
+  background: var(--card);
+  border-radius: 5px;
+  font-size: 0.8125rem;
+  box-shadow: none;
+}
+.tonight-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.freshness-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: #5c5349;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+.freshness-bar.compact {
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  gap: 6px;
+}
+.freshness-bar.demo {
+  background: #f0eade;
+  color: #675c50;
+}
+.freshness-bar.stale {
+  background: #fff6e0;
+  border-color: #d99b26;
+  color: #7c4a03;
+}
+.freshness-bar.stale svg {
+  color: #b4690e;
+  flex-shrink: 0;
+}
+.freshness-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.freshness-copy > span:first-child {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.stale-tag {
+  font-weight: 600;
+  color: #8a5300;
+}
+.freshness-sources {
+  font-size: 0.75rem;
+  color: #756b60;
+}
+.freshness-bar.stale .freshness-sources {
+  color: #8a5a14;
+}
+.tonight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.tonight-grid.single {
+  grid-template-columns: minmax(0, 820px);
+}
+.tonight-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.tonight-card-head {
+  padding: 22px 24px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.tonight-card-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.tonight-card-identity h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.tonight-card-subtitle {
+  font-size: 0.8125rem;
+  color: #70665c;
+  margin-top: 3px;
+}
+.tonight-lunch {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.tonight-lunch-amount {
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  color: var(--foreground);
+}
+.tonight-lunch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: #70665c;
+}
+.tonight-lunch-note {
+  font-size: 0.6875rem;
+  color: #847a70;
+}
+.tonight-card-freshness {
+  padding: 9px 24px;
+  border-top: 1px solid #ede7de;
+  border-bottom: 1px solid #ede7de;
+  background: #f8f4ed;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tonight-card-freshness .freshness-bar.compact:not(.stale) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.child-a .tonight-card-freshness {
+  background: #f7f1ec;
+}
+.tonight-partial-note {
+  font-size: 0.75rem;
+  color: #7c4a03;
+}
+.tonight-sections {
+  display: flex;
+  flex-direction: column;
+}
+.tonight-section {
+  padding: 16px 24px;
+}
+.tonight-section + .tonight-section {
+  border-top: 1px solid #efeae2;
+}
+.tonight-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.tonight-section-head h3 {
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+}
+.tonight-count-alert {
+  background: #fcf0e9;
+  color: #a04432;
+  font-weight: 600;
+}
+.tonight-count-muted {
+  background: #f2eee8;
+  color: #847a70;
+}
+.tonight-section-hint {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: #847a70;
+}
+.tonight-list {
+  display: flex;
+  flex-direction: column;
+}
+.tonight-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 0;
+  border-top: 1px solid #f2ede6;
+  transition: background 0.15s;
+}
+.tonight-row:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+.tonight-row:last-child {
+  padding-bottom: 2px;
+}
+.tonight-row:hover {
+  background: #faf6ef;
+}
+.print-check {
+  width: 15px;
+  height: 15px;
+  margin-top: 4px;
+  border: 1.5px solid #aba092;
+  border-radius: 3px;
+  flex-shrink: 0;
+  background: #fff;
+}
+.tonight-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.tonight-row-main > strong {
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.35;
+  color: var(--foreground);
+}
+.tonight-row-meta {
+  font-size: 0.75rem;
+  color: #7c7369;
+}
+.tonight-row-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+  padding-left: 8px;
+}
+.tonight-empty {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: #7d746a;
+  padding: 2px 0;
+}
+@media (max-width: 1050px) {
+  .tonight-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .tonight-card-head {
+    flex-direction: column;
+    padding: 18px 16px 14px;
+    gap: 12px;
+  }
+  .tonight-lunch {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    text-align: left;
+    padding-top: 10px;
+    border-top: 1px solid #efeae2;
+  }
+  .tonight-lunch-note {
+    width: 100%;
+  }
+  .tonight-card-freshness {
+    padding: 10px 16px;
+  }
+  .tonight-section {
+    padding: 14px 16px;
+  }
+  .tonight-row {
+    flex-wrap: wrap;
+  }
+  .tonight-row-end {
+    flex-direction: row;
+    align-items: center;
+    padding-left: 26px;
+    gap: 8px;
+  }
+  .tonight-actions {
+    width: 100%;
+  }
+  .tonight-actions button {
+    flex: 1;
+  }
+}
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.45in;
+  }
+  body {
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 10.5pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .sidebar,
+  .topbar,
+  .demo-banner,
+  .workspace-footer,
+  .skip-link,
+  .no-print {
+    display: none !important;
+  }
+  .app-shell {
+    display: block !important;
+  }
+  .workspace {
+    margin-left: 0 !important;
+  }
+  .main-content {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .page-heading {
+    margin-bottom: 12px !important;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid #222;
+  }
+  .page-heading h1 {
+    font-size: 20pt !important;
+    margin-bottom: 2px !important;
+    color: #111 !important;
+  }
+  .page-heading .muted,
+  .eyebrow {
+    font-size: 8.5pt !important;
+    color: #444 !important;
+    margin-bottom: 2px !important;
+  }
+  .tonight-toolbar {
+    margin-bottom: 12px !important;
+  }
+  .freshness-bar {
+    width: 100%;
+    padding: 6px 10px !important;
+    border: 1px solid #999 !important;
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 8.5pt !important;
+  }
+  .freshness-bar.stale {
+    border: 1.5px solid #b45309 !important;
+    background: #fff8eb !important;
+    color: #7c4a03 !important;
+  }
+  .tonight-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  .tonight-card {
+    border: 1px solid #444 !important;
+    border-radius: 4px !important;
+    background: #fff !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .tonight-card-head {
+    padding: 10px 14px !important;
+  }
+  .tonight-card-identity h2 {
+    font-size: 14pt !important;
+    color: #111 !important;
+  }
+  .tonight-card-subtitle,
+  .tonight-lunch-label,
+  .tonight-lunch-note,
+  .tonight-row-meta,
+  .tonight-section-hint,
+  .assignment-course {
+    color: #444 !important;
+  }
+  .tonight-lunch-amount {
+    font-size: 12.5pt !important;
+    color: #111 !important;
+  }
+  .tonight-card-freshness {
+    padding: 5px 14px !important;
+    background: #f5f5f5 !important;
+    border-color: #ccc !important;
+  }
+  .tonight-card-freshness .freshness-bar.compact:not(.stale) {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+  .tonight-section {
+    padding: 8px 14px !important;
+    border-color: #ddd !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .tonight-section-head {
+    margin-bottom: 4px !important;
+  }
+  .tonight-section-head h3 {
+    font-size: 9.5pt !important;
+    color: #111 !important;
+  }
+  .tonight-row {
+    padding: 5px 0 !important;
+    border-top-color: #e5e5e5 !important;
+  }
+  .tonight-row-main > strong {
+    font-size: 9.5pt !important;
+    color: #111 !important;
+  }
+  .print-check {
+    width: 12px !important;
+    height: 12px !important;
+    margin-top: 2px !important;
+    border-color: #333 !important;
+  }
+  .status-badge,
+  .count-pill,
+  .type-label {
+    border: 1px solid #999 !important;
+    background: #fff !important;
+    color: #111 !important;
+    padding: 1px 5px !important;
+    font-size: 7.5pt !important;
+  }
+  .tonight-count-alert,
+  .status-missing {
+    border-color: #9a3412 !important;
+    color: #9a3412 !important;
+    font-weight: 600 !important;
+  }
+  .avatar {
+    border: 1px solid #666 !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+}
+
